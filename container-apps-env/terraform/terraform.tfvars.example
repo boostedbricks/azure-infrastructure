@@ -1,0 +1,11 @@
+# Container Apps Environment Configuration
+# Copy this to terraform.tfvars and update with your values
+
+resource_group_name          = "cae-arcade-rg"
+location                     = "eastus"
+environment_name             = "cae-arcade-env"
+log_analytics_workspace_name = "cae-arcade-logs"
+
+# Shared ACR Configuration
+shared_acr_name           = "acrhextechchest"
+shared_acr_resource_group = "rg-shared-container-registry"

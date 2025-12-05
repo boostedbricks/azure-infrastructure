@@ -1,0 +1,12 @@
+# AKS Cluster Configuration
+# Copy this to terraform.tfvars and update with your values
+
+resource_group_name = "aks-arcade-rg"
+location            = "eastus"
+cluster_name        = "aks-arcade-cluster"
+kubernetes_version  = "1.28"
+system_node_count   = 2
+
+# Shared ACR Configuration
+shared_acr_name             = "acrhextechchest"
+shared_acr_resource_group   = "rg-shared-container-registry"

@@ -1,0 +1,46 @@
+# Azure Container Registry - Standalone Configuration
+# Copy this to terraform.tfvars and update with your values
+
+# Your Azure Subscription ID
+# Get it with: az account show --query id --output tsv
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+# Resource Group - Universal name for shared registry
+# This RG will ONLY contain the ACR
+resource_group_name = "rg-shared-container-registry"
+use_existing_resource_group = false
+
+# Azure region
+location = "eastus"
+
+# Environment tag
+environment = "shared"
+
+# ACR name - MUST BE GLOBALLY UNIQUE
+# Suggestions: robertarcade, robertgames, rkarcade, robertcontainers, etc.
+# Only alphanumeric, no hyphens/underscores, 5-50 chars
+acr_name = "yourarcadecr"
+
+# ACR SKU
+# Basic: $5/month, 10GB storage, good for dev/small projects
+# Standard: $20/month, 100GB storage, webhooks, recommended for prod
+# Premium: $50/month, 500GB storage, geo-replication, enterprise features
+acr_sku = "Basic"
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Usage Notes:
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+#
+# This ACR will be accessible by:
+#   ✓ AKS Cluster (aks-arcade)
+#   ✓ Container App Environment (cae-arcade)
+#   ✓ Any future clusters/environments
+#
+# Both will use Managed Identity with AcrPull role to access images
+#
+# After deployment:
+#   1. Grant AKS access (if not already done)
+#   2. Grant Container Apps access (per app, via Terraform)
+#   3. Push images: docker push <acr_name>.azurecr.io/game:tag
+
+
